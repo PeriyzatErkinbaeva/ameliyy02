@@ -1,0 +1,432 @@
+<!-- <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloklar Almashinuvi</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Bloklar konteyneri */
+        .container {
+            display: flex;
+            gap: 20px;
+            perspective: 1000px;
+            padding: 20px;
+        }
+
+        /* Hammasi bir xil to'rtburchak bloklar */
+        .box {
+            width: 120px;
+            height: 120px;
+            background: #38bdf8;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: bold;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
+            /* Silliq harakatlanish effekti */
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Tugmalar */
+        .controls {
+            margin-top: 50px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .btn {
+            background: none;
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            transform: scale(1.1);
+        }
+
+        .info {
+            color: #64748b;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="box-wrapper">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="moveLeft()">⬅️</button>
+        <button class="btn" onclick="moveRight()">➡️</button>
+    </div>
+
+    <p class="info">Klaviaturadagi ← va → tugmalarini ishlating</p>
+
+    <script>
+        const wrapper = document.getElementById('box-wrapper');
+
+        function moveRight() {
+            const boxes = document.querySelectorAll('.box');
+            // Oxirgi blokni olib birinchisidan oldinga qo'yamiz
+            const lastBox = boxes[boxes.length - 1];
+            
+            // Animatsiya ko'rinishi uchun kichik hiyla
+            lastBox.style.opacity = "0";
+            lastBox.style.transform = "translateX(20px)";
+
+            setTimeout(() => {
+                wrapper.insertBefore(lastBox, boxes[0]);
+                lastBox.style.opacity = "1";
+                lastBox.style.transform = "translateX(0)";
+            }, 50);
+        }
+
+        function moveLeft() {
+            const boxes = document.querySelectorAll('.box');
+            // Birinchi blokni olib oxiriga qo'yamiz
+            const firstBox = boxes[0];
+
+            firstBox.style.opacity = "0";
+            firstBox.style.transform = "translateX(-20px)";
+
+            setTimeout(() => {
+                wrapper.appendChild(firstBox);
+                firstBox.style.opacity = "1";
+                firstBox.style.transform = "translateX(0)";
+            }, 50);
+        }
+
+        // Klaviatura hodisalari
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowLeft") moveLeft();
+            if (e.key === "ArrowRight") moveRight();
+        });
+    </script>
+
+</body>
+</html> -->
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Silliq Almashuvchi Bloklar</title>
+    <style>
+        body {
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Bloklar maydoni */
+        .stage {
+            display: flex;
+            gap: 30px;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Bloklarning umumiy ko'rinishi */
+        .box {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(145deg, #1e90ff, #0056b3);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: bold;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            
+            /* Eng muhimi: Animatsiya silliqligi */
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            position: relative;
+        }
+
+        /* Tugmalar dizayni */
+        .nav {
+            margin-top: 60px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .btn {
+            background: #ffffff10;
+            border: 2px solid #1e90ff;
+            color: #1e90ff;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            background: #1e90ff;
+            color: white;
+            box-shadow: 0 0 20px #1e90ff;
+        }
+
+        .hint {
+            color: #555;
+            margin-top: 25px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stage" id="stage">
+        <div class="box" id="b1">1</div>
+        <div class="box" id="b2">2</div>
+        <div class="box" id="b3">3</div>
+    </div>
+
+    <div class="nav">
+        <button class="btn" onclick="rotateLeft()">⬅️</button>
+        <button class="btn" onclick="rotateRight()">➡️</button>
+    </div>
+
+    <p class="hint">STRELKALAR ORQALI BOSHQARING</p>
+
+    <script>
+        const stage = document.getElementById('stage');
+
+        function rotateRight() {
+            const boxes = Array.from(stage.children);
+            const lastBox = boxes[boxes.length - 1];
+
+            // Animatsiya ko'rinishi uchun effekt
+            lastBox.style.transform = "scale(0.8) translateY(-50px)";
+            lastBox.style.opacity = "0";
+
+            setTimeout(() => {
+                // Elementni boshiga ko'chirish
+                stage.insertBefore(lastBox, boxes[0]);
+                
+                // Qayta ko'rsatish
+                setTimeout(() => {
+                    lastBox.style.transform = "scale(1) translateY(0)";
+                    lastBox.style.opacity = "1";
+                }, 50);
+            }, 300);
+        }
+
+        function rotateLeft() {
+            const boxes = Array.from(stage.children);
+            const firstBox = boxes[0];
+
+            // Animatsiya ko'rinishi uchun effekt
+            firstBox.style.transform = "scale(0.8) translateY(-50px)";
+            firstBox.style.opacity = "0";
+
+            setTimeout(() => {
+                // Elementni oxiriga ko'chirish
+                stage.appendChild(firstBox);
+                
+                // Qayta ko'rsatish
+                setTimeout(() => {
+                    firstBox.style.transform = "scale(1) translateY(0)";
+                    firstBox.style.opacity = "1";
+                }, 50);
+            }, 300);
+        }
+
+        // Klaviatura nazorati
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowLeft") rotateLeft();
+            if (e.key === "ArrowRight") rotateRight();
+        });
+    </script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shohsupa Podium</title>
+    <style>
+        /* CSS QISMI */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #eef2f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h2 {
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .podium-container {
+            display: flex;
+            align-items: flex-end; /* Pastki qismni tekislaydi */
+            gap: 20px;
+            height: 400px;
+        }
+
+        .card {
+            width: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: white;
+            border-radius: 20px 20px 10px 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* 1-o'rin (Ulkan karta) */
+        .first {
+            height: 320px;
+            background: linear-gradient(135deg, #FFD700, #FDB931); /* Oltin */
+            font-size: 28px;
+            z-index: 2;
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+            border: 2px solid #fff;
+        }
+
+        /* 2 va 3-o'rinlar (Teng kartalar) */
+        .second, .third {
+            height: 220px;
+            background: linear-gradient(135deg, #bdc3c7, #2c3e50); /* Kumushrang */
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .instruction {
+            margin-top: 40px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        kbd {
+            background: #eee;
+            border-radius: 3px;
+            border: 1px solid #b4b4b4;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Reyting Shohsupasi</h2>
+
+    <div class="podium-container" id="podium">
+        <div class="card second">2-o'rin</div>
+        <div class="card first">1-o'rin</div>
+        <div class="card third">3-o'rin</div>
+    </div>
+
+    <p class="instruction">Aylantirish uchun klaviaturadagi <kbd>←</kbd> yoki <kbd>→</kbd> tugmalarini bosing</p>
+
+    <script>
+        // JAVASCRIPT QISMI
+        const container = document.getElementById('podium');
+        
+        // Dastlabki tartibni saqlab olamiz
+        let items = [
+            { text: "2-o'rin", type: "second" },
+            { text: "1-o'rin", type: "first" },
+            { text: "3-o'rin", type: "third" }
+        ];
+
+        function renderPodium() {
+            container.innerHTML = '';
+            items.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = `card ${item.type}`;
+                div.innerText = item.text;
+                container.appendChild(div);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                // O'ngga aylantirish (Massiv oxiridan olib boshiga qo'shish)
+                const last = items.pop();
+                items.unshift(last);
+                updateTypes();
+                renderPodium();
+            } else if (e.key === 'ArrowLeft') {
+                // Chapga aylantirish (Massiv boshidan olib oxiriga qo'shish)
+                const first = items.shift();
+                items.push(first);
+                updateTypes();
+                renderPodium();
+            }
+        });
+
+        // Har doim o'rtadagi element 1-o'rin (ulkan) bo'lishi uchun turlarni yangilash
+        function updateTypes() {
+            items[0].type = 'second';
+            items[1].type = 'first';
+            items[2].type = 'third';
+            
+            // Matnlarni ham moslash (ixtiyoriy)
+            items[0].text = "2-o'rin";
+            items[1].text = "1-o'rin";
+            items[2].text = "3-o'rin";
+        }
+
+        // Birinchi marta chizish
+        renderPodium();
+    </script>
+</body>
+</html>
